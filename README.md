@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stock Analyzer Dashboard
+
+A local-first, privacy-focused web dashboard for one-time stock analysis. Bring your own [Alpha Vantage](https://www.alphavantage.co/) API key, analyze any publicly traded stock, and get comprehensive fundamentals, technicals, and actionable buy/sell signals — all from your browser.
+
+## Features
+
+- **One-Time Analysis** — Search any ticker and get an instant comprehensive report
+- **Score Ring** — Proprietary scoring algorithm (0–100) based on 12+ fundamental and technical signals
+- **Interactive Charts** — 100-day price history with area charts
+- **Fundamentals Deep Dive** — Valuation, profitability, growth, dividends, and analyst ratings
+- **Signals Engine** — Automated bullish/bearish/neutral signal detection across valuation, growth, profitability, technicals, and analyst consensus
+- **Watchlist** — Save stocks you're tracking for quick re-analysis
+- **Dark Mode** — Finance-grade dark theme (light mode supported too)
+- **100% Local** — Your API key and all data stay in your browser's localStorage. Nothing is sent to any server except Alpha Vantage.
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) components
+- [Recharts](https://recharts.org/) for data visualization
+- [Alpha Vantage API](https://www.alphavantage.co/) for market data
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/daveanandraj/stock-analyzer-dashboard.git
+cd stock-analyzer-dashboard
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Get your API key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Visit [Alpha Vantage](https://www.alphavantage.co/support/#api-key)
+2. Sign up for a free API key (25 requests/day)
+3. Go to **Settings** in the dashboard and paste your key
 
-## Learn More
+## Usage
 
-To learn more about Next.js, take a look at the following resources:
+1. **Settings** — Enter your Alpha Vantage API key (stored locally)
+2. **Analyze** — Search for any stock ticker (e.g., AAPL, MSFT, GOOGL)
+3. **Review** — Check the score, chart, fundamentals, and signals
+4. **Watchlist** — Star stocks to track them for later
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Signal Categories
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The analysis engine evaluates stocks across these dimensions:
 
-## Deploy on Vercel
+| Category | What it checks |
+|----------|---------------|
+| Valuation | P/E ratio relative to market norms |
+| Profitability | Profit margins, ROE, ROA |
+| Growth | Quarterly earnings and revenue growth YoY |
+| Income | Dividend yield assessment |
+| Price Action | Position relative to 52-week range |
+| Technical | Moving average crossover signals |
+| Risk | Beta-based volatility assessment |
+| Analyst | Consensus ratings and target price upside |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Disclaimer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This tool is for **informational purposes only**. It is **NOT investment advice**. The authors are not registered investment advisors. Stock investments are subject to market risk. Always do your own research before making investment decisions.
+
+## License
+
+MIT
